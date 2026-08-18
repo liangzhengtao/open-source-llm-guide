@@ -1,0 +1,49 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Node
+node_modules/
+package-lock.json
+
+# ChromaDB / Vector stores
+chroma_db/
+chroma/
+faiss_index/
+qdrant_storage/
+
+# Models (large files)
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+models/
+
+# Cache
+.cache/
+*.cache
+
+# Logs
+*.log
+
+# Generated files
+output/
+tmp/
+temp/

@@ -1,0 +1,139 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  # Check for broken links in markdown files
+  link-check:
+    name: Check Links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check markdown links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >
+            --verbose
+            --no-progress
+            --timeout 30
+            --max-retries 3
+            --exclude-path node_modules
+            --exclude "mailto:"
+            --exclude "localhost"
+            --exclude "127.0.0.1"
+            --exclude "0.0.0.0"
+            "**/*.md"
+          fail: false
+
+  # Lint markdown files
+  markdown-lint:
+    name: Markdown Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run markdownlint
+        uses: DavidAnson/markdownlint-cli2-action@v19
+        with:
+          globs: "**/*.md"
+          config: .markdownlint.json
+        continue-on-error: true
+
+  # Validate YAML files
+  yaml-lint:
+    name: YAML Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install yamllint
+        run: pip install yamllint
+
+      - name: Lint YAML files
+        run: yamllint -d relaxed .github/
+
+  # Verify all guide files exist and meet minimum length
+  guide-check:
+    name: Verify Guides
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check all guide files exist
+        run: |
+          REQUIRED_GUIDES=(
+            "guides/ollama-setup.md"
+            "guides/lm-studio.md"
+            "guides/llama-cpp.md"
+            "guides/vllm-deployment.md"
+            "guides/quantization.md"
+            "guides/fine-tuning.md"
+            "guides/rag-setup.md"
+            "guides/gpu-selection.md"
+            "guides/model-comparison.md"
+            "guides/api-compatibility.md"
+          )
+          MISSING=0
+          for guide in "${REQUIRED_GUIDES[@]}"; do
+            if [ ! -f "$guide" ]; then
+              echo "MISSING: $guide"
+              MISSING=$((MISSING + 1))
+            fi
+          done
+          if [ $MISSING -gt 0 ]; then
+            echo "ERROR: $MISSING guide files are missing"
+            exit 1
+          fi
+          echo "All 10 guide files present"
+
+      - name: Check guide minimum length (200 lines)
+        run: |
+          FAILED=0
+          for guide in guides/*.md; do
+            LINES=$(wc -l < "$guide")
+            if [ "$LINES" -lt 200 ]; then
+              echo "TOO SHORT: $guide ($LINES lines, minimum 200)"
+              FAILED=$((FAILED + 1))
+            else
+              echo "OK: $guide ($LINES lines)"
+            fi
+          done
+          if [ $FAILED -gt 0 ]; then
+            echo "ERROR: $FAILED guides are below 200 lines"
+            exit 1
+          fi
+          echo "All guides meet minimum length requirement"
+
+      - name: Check Chinese sections exist
+        run: |
+          FAILED=0
+          for guide in guides/*.md; do
+            if ! grep -q "中文版本" "$guide"; then
+              echo "MISSING CHINESE SECTION: $guide"
+              FAILED=$((FAILED + 1))
+            fi
+          done
+          if [ $FAILED -gt 0 ]; then
+            echo "ERROR: $FAILED guides missing Chinese sections"
+            exit 1
+          fi
+          echo "All guides have Chinese sections"
+
+  # Spell check (optional, non-blocking)
+  spell-check:
+    name: Spell Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install cspell
+        run: npm install -g cspell
+
+      - name: Run spell check
+        run: cspell "**/*.md" --no-progress --no-summary
+        continue-on-error: true
