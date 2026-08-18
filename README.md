@@ -1,3 +1,5 @@
+[English](#english) | [中文](#中文)
+
 # Open Source LLM Guide
 
 ### Run AI models on your own hardware. 10 practical guides from setup to production deployment.
