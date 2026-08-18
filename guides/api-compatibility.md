@@ -1,6 +1,6 @@
 # OpenAI API Compatible Local Servers
 
-> Run a local LLM server that speaks the **OpenAI API protocol** — any application that works with OpenAI's API can seamlessly switch to your local model. No code changes required.
+> Run a local LLM server that speaks the **OpenAI API protocol** — any application that works with OpenAI's API can smoothly switch to your local model. No code changes required.
 
 ---
 

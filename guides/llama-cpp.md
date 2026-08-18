@@ -178,7 +178,7 @@ huggingface-cli download \
 | `TheBloke/*-GGUF` | Community standard (legacy) |
 | `Qwen/*-GGUF` | Official Qwen GGUFs |
 | `google/gemma-*-GGUF` | Official Gemma GGUFs |
-| `mradermacher/*-GGUF` | Comprehensive collection |
+| `mradermacher/*-GGUF` | Complete collection |
 
 ### Converting Models to GGUF
 

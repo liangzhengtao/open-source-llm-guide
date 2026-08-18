@@ -18,7 +18,7 @@
 - [Merging LoRA Adapters](#merging-lora-adapters)
 - [Exporting to GGUF / vLLM](#exporting-to-gguf--vllm)
 - [Evaluation](#evaluation)
-- [Best Practices](#best-practices)
+- [Proven Patterns](#best-practices)
 - [Troubleshooting](#troubleshooting)
 - [中文版本](#中文版本)
 
@@ -790,7 +790,7 @@ for name, model in [("Base", base), ("Fine-tuned", finetuned)]:
 
 ---
 
-## Best Practices
+## Proven Patterns
 
 ### Data
 

@@ -42,7 +42,7 @@ There is no executable application code, so traditional software vulnerabilities
 - Security of models downloaded from Hugging Face or other sources
 - Issues in user's local environment
 
-## Security Best Practices for Users
+## Security Proven Patterns for Users
 
 When following these guides:
 
